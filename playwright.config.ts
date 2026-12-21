@@ -5,6 +5,11 @@ import path from 'path';
 /** Load environment variables from .env (see .env.example). */
 dotenv.config({ path: path.resolve(__dirname, '.env'), quiet: true });
 
+/* Trim stray spaces/newlines (e.g. pasted into a GitHub secret), which break login in the browser. */
+for (const name of ['WEBSITE_URL', 'LOGIN_EMAIL', 'LOGIN_PASS', 'WRONG_LOGIN_EMAIL', 'WRONG_LOGIN_PASS', 'FilePath']) {
+  if (process.env[name]) process.env[name] = process.env[name]!.trim();
+}
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
