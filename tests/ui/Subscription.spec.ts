@@ -1,4 +1,4 @@
-import {test} from '@playwright/test';
+import {test} from './fixtures';
 import {SubscriptionPage} from '../../src/pages/SubscriptionPage';
 test.describe('Verify subcription functionality',()=>{
     test('Verify subcription functionality in home page', async ({page})=>{

@@ -1,16 +1,22 @@
 import {test,expect} from '@playwright/test';
 import {UserAccountAPI} from '../../src/api/UserAccountAPI.ts';
 import dotenv from 'dotenv';
+import {uniqueEmail, createAccountViaApi} from '../../src/utils/testData.ts';
 dotenv.config();
 
 test.describe('User Account APIs', () => {
+    // Update must run before Get User Details, which checks the name Update sets.
+    test.describe.configure({ mode: 'serial' });
+
     test('Delete User account',async ({request}) => {
+        // Creates its own account so it doesn't depend on the Register test running first.
+        const email = uniqueEmail('api.delete');
+        await createAccountViaApi(request, email, 'test1234');
         const deleteUserAPI = new UserAccountAPI(request);
-        const response = await deleteUserAPI.deleteUser('test@register.com','test1234');
+        const response = await deleteUserAPI.deleteUser(email,'test1234');
         expect(response.status()).toBe(200);
         const data=await response.json();
         expect(data.responseCode).toBe(200);
-        console.log(data);
         expect(data.message).toBe('Account deleted!');
     });
     test('Update User account',async ({request}) => {

@@ -18,7 +18,7 @@ export class AddToCartPage {
         this.page = page;
         this.productsBtn= page.locator('a[href="/products"]');
         this.product2Btn = page.locator('.features_items .col-sm-4').nth(1);
-        this.addToCartBtn = this.product2Btn.locator('.product-overlay a.add-to-cart');
+        this.addToCartBtn = this.product2Btn.locator('.productinfo a.add-to-cart');
         this.proceedToCheckoutBtn=page.getByRole('link', { name: 'Proceed To Checkout' });
         this.modal = page.locator('.modal-content');
         this.viewCartBtn=this.modal.getByRole('link', { name: 'View Cart' });
@@ -36,10 +36,9 @@ export class AddToCartPage {
         await this.productsBtn.click();
     }
     async product2click(){
-        await this.product2Btn.click();
+        await this.product2Btn.getByRole('link', { name: 'View Product' }).click();
     }
     async addToCart() {
-        await this.product2Btn.hover();
         await this.addToCartBtn.click();
         await expect(this.modal).toBeVisible();
         await expect(this.modal.locator('.modal-title')).toHaveText('Added!');
@@ -55,8 +54,7 @@ export class AddToCartPage {
 
     }
     async verifyProductQuantityInCart(expectedQuantity: string) {
-        const actualQuantity = await this.productQntityInCart.textContent();
-        expect(actualQuantity).toBe(expectedQuantity);
+        await expect(this.productQntityInCart).toHaveText(expectedQuantity);
     }
     
 }

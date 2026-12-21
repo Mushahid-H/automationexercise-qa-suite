@@ -1,4 +1,4 @@
-import test from '@playwright/test';
+import test from './fixtures';
 import {ViewandCartBrandPage} from '../../src/pages/ViewandCartBrandPage';
 
 test('View and Verify Brand',async ({page})=>{

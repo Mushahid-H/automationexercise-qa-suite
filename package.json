@@ -6,7 +6,13 @@
   "directories": {
     "test": "tests"
   },
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "report": "playwright show-report",
+    "install:browsers": "playwright install --with-deps chromium"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

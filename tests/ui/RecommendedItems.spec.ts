@@ -1,4 +1,4 @@
-import test from '@playwright/test';
+import test from './fixtures';
 import { RecommendedItemsPage } from '../../src/pages/RecommendedItemsPage';
 
 test('Verify adding a recommended item to the cart', async ({ page }) => {

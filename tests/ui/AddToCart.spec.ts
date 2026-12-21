@@ -1,4 +1,4 @@
-import test from '@playwright/test';
+import test from './fixtures';
 import { AddToCartPage } from '../../src/pages/AddToCartPage';
 test.describe('Add to Cart Functionality', () => {
     test('Verify add to cart functionality', async ({ page }) => {

@@ -1,6 +1,7 @@
-import test from "@playwright/test";
+import test from "./fixtures";
 import {AddressDetailsPage} from "../../src/pages/AddressDetailsPage";
 import dotenv from 'dotenv';
+import { uniqueEmail } from "../../src/utils/testData";
 
 dotenv.config();
 
@@ -13,7 +14,7 @@ test.describe("Address Detials", () => {
       await addressDetialsPage.registerBtnClick();
       await page.waitForTimeout(5000)
       await addressDetialsPage.ensureRegisterionPage();
-      await addressDetialsPage.registerUser("John Doe", "john_doesxyzabC@example.com")
+      await addressDetialsPage.registerUser("John Doe", uniqueEmail("address"))
       await addressDetialsPage.ensureSubmissionSuccess();
       await addressDetialsPage.fillAccountInformation("password123@23", "John", "Doe", "123 Main St", "California", "Los Angeles", "90001", "1234567890", "1", "January", "1990", "United States");
       await addressDetialsPage.createAccountBtn.click();
@@ -21,7 +22,6 @@ test.describe("Address Detials", () => {
       await addressDetialsPage.continueBtn.click();
       //add new logic
       await addressDetialsPage.ensureUserLoggedIn();
-      await addressDetialsPage.product2Btn.click();
       await addressDetialsPage.addToCart();
       await addressDetialsPage.ensureCartPage();
       await addressDetialsPage.proceedToCheckout();

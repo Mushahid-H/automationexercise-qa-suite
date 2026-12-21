@@ -1,4 +1,4 @@
-import test from '@playwright/test';
+import test from './fixtures';
 import { ScrollUpDownPage } from '../../src/pages/ScrollUpDownPage';
 
 test.describe('Scroll Up and Down', () => {

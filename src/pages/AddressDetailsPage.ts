@@ -71,7 +71,7 @@ export class AddressDetailsPage {
         this.errorMsg=page.getByText('Email Address already exist!');
         this.ensureUserIsLoggedIn=this.page.locator('i[class="fa fa-user"]');
         this.product2Btn = page.locator('.features_items .col-sm-4').nth(1);
-        this.addToCartBtn = this.product2Btn.locator('.product-overlay a.add-to-cart');
+        this.addToCartBtn = this.product2Btn.locator('.productinfo a.add-to-cart');
         this.modal = page.locator('.modal-content');
         this.viewCartBtn=this.modal.locator('a[href="/view_cart"]');
         this.proceedToCheckoutBtn=page.locator('.check_out');
@@ -142,7 +142,6 @@ export class AddressDetailsPage {
         await expect(this.ensureUserIsLoggedIn).toBeVisible();
     }
     async addToCart() {
-        await this.product2Btn.hover();
         await this.addToCartBtn.click();
         await expect(this.modal).toBeVisible();
         await expect(this.modal.locator('.modal-title')).toHaveText('Added!');

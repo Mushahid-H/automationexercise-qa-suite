@@ -1,4 +1,4 @@
-import test from "@playwright/test";
+import test from "./fixtures";
 import {RemoveFromCartPage} from "../../src/pages/RemoveFromCartPage.ts";
 test('Remove from cart', async ({page})=>{
     const removeFromCartPage = new RemoveFromCartPage(page);

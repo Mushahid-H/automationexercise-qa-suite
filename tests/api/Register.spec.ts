@@ -1,13 +1,20 @@
 import {test, expect} from '@playwright/test';
 import {RegisterAPI} from '../../src/api/RegisterAPI.ts';
-
+import {uniqueEmail, deleteAccountViaApi} from '../../src/utils/testData.ts';
 
 test.describe('Register Api', () => {
+    const email = uniqueEmail('api.register');
+    const password = 'test1234';
+
+    test.afterAll(async ({request}) => {
+        await deleteAccountViaApi(request, email, password);
+    });
+
     test('Register with valid credentials', async ({request}) => {
         const registerAPI = new RegisterAPI(request);
         const response = await registerAPI.registerUser(
-            'test@register.com',
-            'test1234',
+            email,
+            password,
             'John Doe',
             'Mr.',
             'New York',
@@ -28,6 +35,5 @@ test.describe('Register Api', () => {
         const data = await response.json();
         expect(data.responseCode).toBe(201);
         expect(data.message).toBe('User created!');
-
-    })
-})
+    });
+});

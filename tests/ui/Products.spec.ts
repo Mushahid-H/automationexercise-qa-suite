@@ -1,4 +1,4 @@
-import test from "@playwright/test";
+import test from "./fixtures";
 import {ProductsPage} from '../../src/pages/ProductsPage';
 test.describe('Verify Products Page', () => {
     test('Verify Products detail',async ({page}) =>{

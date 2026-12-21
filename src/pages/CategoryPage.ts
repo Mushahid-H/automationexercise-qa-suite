@@ -36,11 +36,12 @@ export class CategoryPage {
         await expect(this.categories).toBeVisible();
     }
     async clickWomenCategoryDress() {
+        await this.womenTitle.click();
         await this.dresslink.click();
 }
     
     async clickMenCategoryTshirts(){
-        
+        await this.menTitle.click();
         await this.Tshritlink.click();
     }
     async ensureCateogyWomen(){

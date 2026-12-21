@@ -43,6 +43,9 @@ export class SearchProductsPage{
         await expect(this.productsPageHeading).toBeVisible();
     }
     async searchProduct(productName:string){
+        // The search button's click handler is an inline script at the end of the page;
+        // clicking before the page has fully loaded does nothing.
+        await this.page.waitForLoadState('load');
         await this.searchInput.fill(productName);
         await this.submitSearchBtn.click();
         await expect(this.searchHeading).toBeVisible();
@@ -78,7 +81,6 @@ export class SearchProductsPage{
     async login(){
         const loginPage = new LoginPage(this.page);
         await this.goToLogin.click();
-        console.log(process.env.USER_EMAIL!, process.env.USER_PASSWORD!)
         await loginPage.loginUser(process.env.LOGIN_EMAIL!, process.env.LOGIN_PASS!);
     }
 }

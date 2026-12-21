@@ -1,4 +1,4 @@
-import test from "@playwright/test";
+import test from "./fixtures";
 import { TestCasesPage } from "../../src/pages/TestCasesPage";
 test('Verify Test Cases Page',async ({page}) =>{
     const testCasesPage = new TestCasesPage(page);

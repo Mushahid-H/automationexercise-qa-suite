@@ -1,4 +1,4 @@
-import test from "@playwright/test";
+import test from "./fixtures";
 import {ReviewProductPage} from "../../src/pages/ReviewProductPage";
 
 test('Submit a product review and verify submission', async ({ page }) => {

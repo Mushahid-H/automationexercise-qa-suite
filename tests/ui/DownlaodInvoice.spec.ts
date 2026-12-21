@@ -1,4 +1,4 @@
-import test from '@playwright/test';
+import test from './fixtures';
 import { AddToCartPage, } from '../../src/pages/AddToCartPage';
 import {PlaceOrderPage} from '../../src/pages/PlaceOrderPage';
 import { DownlaodInvoicePage } from '../../src/pages/DownlaodInvoicePage';

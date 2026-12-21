@@ -1,6 +1,7 @@
-import test from "@playwright/test";
+import test from "./fixtures";
 import {RegisterPage} from "../../src/pages/RegisterPage";
 import dotenv from 'dotenv';
+import { uniqueEmail } from "../../src/utils/testData";
 dotenv.config();
 
 test.describe("Register User", () => {
@@ -12,7 +13,7 @@ test.describe("Register User", () => {
       await registerPage.registerBtnClick();
       await page.waitForTimeout(5000)
       await registerPage.ensureRegisterionPage();
-      await registerPage.registerUser("John Doe", "john_doesx@example.com")
+      await registerPage.registerUser("John Doe", uniqueEmail("register"))
       await registerPage.ensureSubmissionSuccess();
       await registerPage.fillAccountInformation("password123@23", "John", "Doe", "123 Main St", "California", "Los Angeles", "90001", "1234567890", "1", "January", "1990", "United States");
       await registerPage.createAccountBtn.click();

@@ -49,6 +49,9 @@ export class ProductsPage {
         await expect(this.productBrand).toBeVisible();
     }
     async productSearch(searchTerm:string) {
+        // The search button's click handler is an inline script at the end of the page;
+        // clicking before the page has fully loaded does nothing.
+        await this.page.waitForLoadState('load');
         await this.searchInput.fill(searchTerm);
         await this.submitSearch.click();
         await expect(this.page).toHaveURL(process.env.WEBSITE_URL!+"products?search="+searchTerm);
